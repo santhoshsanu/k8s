@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: crashloop
+  labels:
+    app: test
+spec:
+  restartPolicy: Always
+  containers:
+    - name: fail
+      image: busybox
+      command: ["sh", "-c", "exit 1"]
